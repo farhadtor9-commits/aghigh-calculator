@@ -1,3 +1,4 @@
+
 name: Build Android APK
 
 on:
@@ -14,25 +15,25 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
-      - name: Set up Node.js
+      - name: Setup Node
         uses: actions/setup-node@v4
         with:
-          node-version: 20
+          node-version: 22
 
-      - name: Set up Java
-        uses: actions/setup-java@v4
+      - name: Setup Java
+        uses: actions/setup-java@v5
         with:
           distribution: temurin
           java-version: 17
 
       - name: Extract project
         run: |
-          unzip -q *.zip -d project
-          find project -name package.json
+          unzip -q full-project.zip -d project
+          echo "PROJECT_DIR=$(find project -name package.json -print -quit | xargs dirname)" >> $GITHUB_ENV
 
-      - name: Install dependencies and build
+      - name: Install and build
         run: |
-          cd "$(dirname "$(find project -name package.json | head -n 1)")"
+          cd "$PROJECT_DIR"
           npm install --legacy-peer-deps
           npm run build
           npx cap sync android
