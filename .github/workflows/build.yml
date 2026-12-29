@@ -33,7 +33,7 @@ jobs:
       - name: Install dependencies and build
         run: |
           cd "$(dirname "$(find project -name package.json | head -n 1)")"
-          npm install
+          npm install --legacy-peer-deps
           npm run build
           npx cap sync android
           cd android
